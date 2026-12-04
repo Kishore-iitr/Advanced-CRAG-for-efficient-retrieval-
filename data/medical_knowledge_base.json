@@ -1,0 +1,72 @@
+[
+  {
+    "id": "med_cardio_stemi_001",
+    "topic": "Cardiology",
+    "subtopic": "Acute Coronary Syndrome & STEMI Reperfusion",
+    "title": "Clinical Guidelines for ST-Elevation Myocardial Infarction (STEMI)",
+    "content": "In patients presenting with ST-Elevation Myocardial Infarction (STEMI), emergency reperfusion therapy is paramount. For patients presenting to a percutaneous coronary intervention (PCI)-capable facility, primary PCI must be performed with a target door-to-balloon time of less than 90 minutes. When presenting to a non-PCI capable center, if the anticipated delay to primary PCI exceeds 120 minutes, intravenous fibrinolytic therapy must be administered within a door-to-needle time of less than 30 minutes. All patients without contraindications must receive immediate dual antiplatelet therapy (DAPT) consisting of Aspirin (chewed 162 mg to 325 mg loading dose) and a potent P2Y12 inhibitor (Ticagrelor 180 mg loading dose or Prasugrel 60 mg, or Clopidogrel 600 mg). Absolute contraindications to fibrinolytic therapy include: any prior intracranial hemorrhage, known structural cerebral vascular lesion (e.g., arteriovenous malformation), known malignant intracranial neoplasm, ischemic stroke within 3 months (excluding acute ischemic stroke within 4.5 hours), active bleeding or bleeding diathesis, and suspected aortic dissection."
+  },
+  {
+    "id": "med_endo_dka_002",
+    "topic": "Endocrinology",
+    "subtopic": "Diabetic Ketoacidosis (DKA) and Hyperosmolar Hyperglycemic State",
+    "title": "Diagnostic and Therapeutic Protocols for Diabetic Ketoacidosis (DKA)",
+    "content": "Diabetic Ketoacidosis (DKA) is characterized by the diagnostic triad of hyperglycemia (serum glucose > 250 mg/dL), high anion gap metabolic acidosis (arterial pH < 7.30, serum bicarbonate < 18 mEq/L, anion gap > 12), and positive serum or urine ketones. Initial fluid resuscitation requires isotonic saline (0.9% NaCl) at a rate of 1000 to 1500 mL/hr during the first hour. A critical rule of DKA management involves serum potassium: Insulin therapy MUST NOT be initiated if the serum potassium is less than 3.3 mEq/L. In such cases, aggressive potassium repletion (20 to 40 mEq/hr) must be administered until serum potassium rises above 3.3 mEq/L before starting insulin; starting insulin prematurely drives potassium intracellularly and precipitates fatal cardiac arrhythmias or respiratory arrest. Once potassium is >= 3.3 mEq/L, intravenous regular insulin is administered at 0.1 units/kg/hr. Intravenous dextrose (5% Dextrose in 0.45% NaCl) must be added when serum glucose falls below 200 mg/dL while continuing insulin to clear ketoacidosis."
+  },
+  {
+    "id": "med_infectious_cdiff_003",
+    "topic": "Infectious Diseases",
+    "subtopic": "Clostridioides difficile Infection (CDI)",
+    "title": "Treatment Guidelines for Clostridioides difficile Colitis",
+    "content": "According to updated IDSA/SHEA clinical guidelines, the first-line pharmacotherapy for an initial episode of non-severe or severe Clostridioides difficile infection is oral Vancomycin 125 mg four times daily (QID) for 10 days, OR oral Fidaxomicin 200 mg twice daily (BID) for 10 days. Metronidazole (oral or IV) is NO LONGER recommended as a first-line agent for non-severe or severe CDI due to higher rates of treatment failure and disease recurrence; Metronidazole is reserved solely for situations where Vancomycin and Fidaxomicin are unavailable. For fulminant CDI (characterized by hypotension, shock, ileus, or toxic megacolon), the recommended regimen is high-dose oral Vancomycin (500 mg QID via NG tube or retention enema) combined with intravenous Metronidazole (500 mg every 8 hours) and emergent surgical evaluation."
+  },
+  {
+    "id": "med_pharm_metformin_004",
+    "topic": "Pharmacology & Nephrology",
+    "subtopic": "Metformin Safety and Renal Thresholds",
+    "title": "Renal Dosing and Absolute Contraindications of Metformin",
+    "content": "Metformin is a first-line biguanide antihyperglycemic agent that reduces hepatic gluconeogenesis. Because Metformin is eliminated unchanged by renal tubular secretion, renal impairment leads to drug accumulation and dramatically increases the risk of Metformin-Associated Lactic Acidosis (MALA), a life-threatening complication with mortality exceeding 30%. Based on FDA and KDIGO guidelines: Metformin is strictly contraindicated in patients with severe renal impairment defined by an estimated glomerular filtration rate (eGFR) < 30 mL/min/1.73 m2. For patients with eGFR between 30 and 44 mL/min/1.73 m2, initiating Metformin is not recommended; if already taking it, the maximum daily dose should be reduced to 1000 mg daily with frequent renal monitoring. Metformin must be temporarily withheld prior to iodinated radiocontrast procedures in patients with eGFR < 60 mL/min/1.73 m2 or history of hepatic disease."
+  },
+  {
+    "id": "med_pharm_tylenol_005",
+    "topic": "Toxicology & Pharmacology",
+    "subtopic": "Acetaminophen Overdose and Toxicity Management",
+    "title": "Clinical Management of Acute Acetaminophen (Paracetamol) Poisoning",
+    "content": "Acetaminophen overdose is the leading cause of acute liver failure in North America and Western Europe. Hepatotoxicity occurs when normal glucuronidation and sulfation pathways saturate, causing cytochrome P450 (CYP2E1) to metabolize excess drug into the toxic electrophile N-acetyl-p-benzoquinone imine (NAPQI), which depletes hepatic glutathione and causes centrilobular hepatic necrosis. An acute ingestion of >= 7.5 to 10 grams in adults (or >= 150 mg/kg) is considered potentially toxic. For acute single ingestions occurring within 24 hours, serum acetaminophen concentration must be measured at 4 hours post-ingestion and plotted on the Rumack-Matthew nomogram. If the level falls on or above the treatment line (150 mcg/mL at 4 hours), the specific antidote N-acetylcysteine (NAC) must be administered immediately. NAC acts as a glutathione precursor and substitute. Oral or intravenous NAC is nearly 100% hepatoprotective when administered within 8 hours of ingestion."
+  },
+  {
+    "id": "med_emergency_anaphylaxis_006",
+    "topic": "Emergency Medicine",
+    "subtopic": "Anaphylaxis Recognition and Resuscitation",
+    "title": "First-Line Resuscitation Protocol for Acute Anaphylaxis",
+    "content": "Anaphylaxis is an acute, life-threatening, multi-system type I IgE-mediated hypersensitivity reaction. The definitive, first-line, and life-saving intervention for anaphylaxis is immediate intramuscular (IM) Epinephrine (1:1000 dilution, 1 mg/mL concentration) injected into the mid-outer (anterolateral) aspect of the vastus lateralis thigh muscle. The recommended adult dose is 0.3 to 0.5 mg IM, and pediatric dose is 0.01 mg/kg (up to 0.3 mg max). Injections can be repeated every 5 to 15 minutes if symptoms persist or deteriorate. Critical clinical error warning: Antihistamines (such as Diphenhydramine or H2-blockers) and corticosteroids (such as Methylprednisolone) are NOT life-saving and MUST NEVER delay or replace the prompt administration of Epinephrine. Antihistamines only alleviate cutaneous pruritus and hives, whereas Epinephrine reverses airway mucosal edema, produces bronchodilation, and prevents distributive distributive shock."
+  },
+  {
+    "id": "med_cardio_warfarin_007",
+    "topic": "Hematology & Pharmacology",
+    "subtopic": "Anticoagulation Reversal",
+    "title": "Emergency Reversal Protocols for Warfarin-Induced Major Hemorrhage",
+    "content": "In patients receiving Warfarin who experience major life-threatening bleeding or severe coagulopathy requiring urgent surgical intervention, rapid normalization of the International Normalized Ratio (INR) is critical. The first-line emergency reversal therapy of choice is intravenous Four-Factor Prothrombin Complex Concentrate (4F-PCC; containing factors II, VII, IX, X, and proteins C and S) dosed according to baseline INR and body weight, administered concurrently with slow intravenous Vitamin K1 (Phytonadione) 10 mg. Fresh Frozen Plasma (FFP) is no longer preferred because of excessive infusion volume, slow reconstitution time, risk of transfusion-related acute lung injury (TRALI), and delayed INR correction compared to 4F-PCC. Intravenous Vitamin K alone is insufficient for emergency reversal because hepatic synthesis of active clotting factors requires 6 to 24 hours."
+  },
+  {
+    "id": "med_pulm_cap_008",
+    "topic": "Pulmonology & Infectious Diseases",
+    "subtopic": "Community-Acquired Pneumonia (CAP)",
+    "title": "Stratification and Empiric Treatment of Community-Acquired Pneumonia",
+    "content": "Community-Acquired Pneumonia (CAP) severity is stratified using the validated CURB-65 score (Confusion, Blood Urea Nitrogen > 19 mg/dL, Respiratory Rate >= 30 breaths/min, Blood Pressure systolic < 90 mmHg or diastolic <= 60 mmHg, Age >= 65 years). A score of 0-1 indicates outpatient care; score of 2 warrants inpatient admission; score >= 3 warrants consideration of intensive care unit (ICU) admission. For outpatients without comorbidities or risk factors for antibiotic resistance, recommended empiric monotherapy includes oral Amoxicillin (1 g three times daily) OR Doxycycline (100 mg twice daily). Macrolide monotherapy (Azithromycin 500 mg day 1, then 250 mg daily) is only recommended in areas with documented pneumococcal macrolide resistance < 25%. For outpatients with chronic comorbidities (COPD, heart failure, diabetes), combination therapy with a beta-lactam (Augmentin) plus a macrolide/doxycycline OR respiratory fluoroquinolone monotherapy (Levofloxacin 750 mg daily) is indicated."
+  },
+  {
+    "id": "med_cardio_hypertension_009",
+    "topic": "Cardiology & Critical Care",
+    "subtopic": "Hypertensive Crisis Management",
+    "title": "Management of Hypertensive Emergency versus Hypertensive Urgency",
+    "content": "A hypertensive crisis is defined as acute severe blood pressure elevation (typically systolic BP > 180 mmHg and/or diastolic BP > 120 mmHg). It is divided into Hypertensive Urgency (severe BP elevation WITHOUT acute target-organ damage) and Hypertensive Emergency (severe BP elevation WITH acute target-organ damage such as encephalopathy, intracranial hemorrhage, acute coronary syndrome, aortic dissection, or acute pulmonary edema). In Hypertensive Emergency, patients require immediate admission to an intensive care unit (ICU) and parenteral titratable antihypertensive infusions (e.g., Nicardipine, Labetalol, Nitroprusside). Clinical pearl: Blood pressure must NOT be lowered precipitously; the mean arterial pressure (MAP) should be reduced by no more than 20% to 25% within the first hour to prevent ischemic cerebral, myocardial, or renal hypoperfusion. An exception is acute aortic dissection, where systolic BP must be lowered rapidly to < 120 mmHg within 20 minutes."
+  },
+  {
+    "id": "med_pharm_digoxin_010",
+    "topic": "Cardiology & Toxicology",
+    "subtopic": "Cardiac Glycosides and Digoxin Toxicity",
+    "title": "Pathophysiology, Recognition, and Antidote for Digoxin Toxicity",
+    "content": "Digoxin exerts positive inotropy and negative chronotropy by inhibiting myocardial Na+/K+-ATPase. It has a narrow therapeutic index (0.5 to 0.9 ng/mL for heart failure). Hypokalemia markedly increases myocardial sensitivity to digoxin because potassium and digoxin compete for the same binding site on the Na+/K+-ATPase pump; hypomagnesemia and hypercalcemia also aggravate toxicity. Early clinical symptoms of toxicity include gastrointestinal distress (nausea, anorexia, vomiting) and neurologic/visual disturbances (yellow-green halos, xanthopsia). The hallmark ECG sign is bidirectional ventricular tachycardia and scooped ST-segment depression. For life-threatening arrhythmias or severe hyperkalemia (> 5.0 mEq/L in acute overdose), the definitive antidote is Digoxin-specific antibody fragments (Fab) known as Digibind or DigiFab. Standard cardioversion is hazardous in digoxin toxicity due to risk of refractory ventricular fibrillation."
+  }
+]

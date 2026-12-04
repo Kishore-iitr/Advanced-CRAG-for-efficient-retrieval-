@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Environment variables
+.env
+
+# Chroma / Vector DB storage
+*.db
+*.sqlite3
+chroma_storage/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Benchmarking outputs
+benchmark_runs/
+
+# Test caches
+.pytest_cache/

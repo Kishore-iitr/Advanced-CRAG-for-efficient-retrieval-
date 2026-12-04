@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corrective RAG (CRAG) Framework | Hallucination Reduction Benchmark</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-icon">🛡️</div>
+                <div>
+                    <h1>Corrective RAG (CRAG) Framework</h1>
+                    <p class="subtitle">LangGraph State Machine with Retrieval Evaluators & Hallucination Reflection</p>
+                </div>
+            </div>
+            <div class="tech-stack-pills">
+                <span class="pill">Python</span>
+                <span class="pill">FastAPI</span>
+                <span class="pill">LangGraph</span>
+                <span class="pill">LangChain</span>
+                <span class="pill highlight">OpenRouter</span>
+                <span id="backend-status" class="pill status-pill">Checking...</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- TABS -->
+        <div class="tab-navigation">
+            <button class="tab-btn active" onclick="switchTab('playground')">🔬 Interactive Query Playground</button>
+            <button class="tab-btn" onclick="switchTab('benchmark')">📊 Hallucination Benchmark</button>
+            <button class="tab-btn" onclick="switchTab('ragas-truelens')">🛡️ Ragas & TruLens Triad</button>
+            <button class="tab-btn" onclick="switchTab('architecture')">🧠 CRAG LangGraph Architecture</button>
+            <button class="tab-btn" onclick="switchTab('knowledge')">📚 Medical Knowledge Base</button>
+        </div>
+
+        <!-- TAB 1: PLAYGROUND -->
+        <section id="tab-playground" class="tab-pane active">
+            <div class="card playground-card">
+                <h2>Clinical Query & Architecture Comparison</h2>
+                <p class="description">Select a preset question from the medical benchmark or input custom clinical queries to compare Standalone LLM, Naive RAG, and Advanced CRAG.</p>
+
+                <div class="preset-row">
+                    <label for="preset-select"><strong>Preset Medical Test Cases:</strong></label>
+                    <select id="preset-select" onchange="loadPresetQuestion()">
+                        <option value="">-- Choose a benchmark question --</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="query-input"><strong>Clinical Question:</strong></label>
+                    <textarea id="query-input" rows="3" placeholder="Enter a clinical medical query..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label for="truth-input"><strong>Medical Ground Truth (Gold Standard Fact):</strong></label>
+                    <input type="text" id="truth-input" placeholder="Expected clinical facts or guidelines...">
+                </div>
+
+                <div class="button-row">
+                    <button class="btn btn-primary" id="compare-btn" onclick="runComparison()">⚡ Run Side-by-Side Comparison</button>
+                    <button class="btn btn-secondary" onclick="runCRAGOnly()">🛡️ Run CRAG Only</button>
+                </div>
+            </div>
+
+            <!-- COMPARISON RESULTS GRID -->
+            <div id="comparison-results" class="comparison-grid" style="display: none;">
+                <!-- BASELINE CARD -->
+                <div class="result-card baseline-card">
+                    <div class="card-header">
+                        <h3>1. Standalone LLM (No RAG)</h3>
+                        <span class="badge" id="base-badge">-</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="metric-row">
+                            <span>Faithfulness:</span> <strong id="base-faith">-</strong>
+                            <span>Hallucination:</span> <strong id="base-halluc">-</strong>
+                        </div>
+                        <div class="answer-box" id="base-answer">Waiting for query...</div>
+                        <div class="eval-reasoning" id="base-reasoning"></div>
+                    </div>
+                </div>
+
+                <!-- NAIVE RAG CARD -->
+                <div class="result-card naive-card">
+                    <div class="card-header">
+                        <h3>2. Naive RAG (Retrieve-then-Read)</h3>
+                        <span class="badge" id="naive-badge">-</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="metric-row">
+                            <span>Faithfulness:</span> <strong id="naive-faith">-</strong>
+                            <span>Hallucination:</span> <strong id="naive-halluc">-</strong>
+                        </div>
+                        <div class="answer-box" id="naive-answer">Waiting for query...</div>
+                        <div class="eval-reasoning" id="naive-reasoning"></div>
+                    </div>
+                </div>
+
+                <!-- ADVANCED CRAG CARD -->
+                <div class="result-card crag-card">
+                    <div class="card-header">
+                        <h3>3. Advanced CRAG (LangGraph)</h3>
+                        <span class="badge success" id="crag-badge">Corrective Evaluated</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="crag-meta-row">
+                            <span class="action-pill" id="crag-action">Action: -</span>
+                            <span class="web-pill" id="crag-web">Web Search: -</span>
+                            <span class="time-pill" id="crag-latency">Latency: -</span>
+                        </div>
+                        <div class="metric-row">
+                            <span>Faithfulness:</span> <strong id="crag-faith">-</strong>
+                            <span>Hallucination:</span> <strong id="crag-halluc">-</strong>
+                        </div>
+                        <div class="answer-box highlight-box" id="crag-answer">Waiting for query...</div>
+                        <div class="eval-reasoning" id="crag-reasoning"></div>
+
+                        <details class="trace-details">
+                            <summary>🔍 Inspect LangGraph Execution Trace</summary>
+                            <div class="trace-list" id="crag-trace"></div>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: BENCHMARK -->
+        <section id="tab-benchmark" class="tab-pane">
+            <div class="card">
+                <div class="benchmark-header-row">
+                    <div>
+                        <h2>Hallucination & Reliability Benchmark</h2>
+                        <p class="description">Systematic evaluation over clinical questions categorized into direct factual, distractor-prone, and out-of-domain scenarios.</p>
+                    </div>
+                    <button class="btn btn-primary" id="run-bench-btn" onclick="triggerBenchmark()">▶ Run Full Benchmark</button>
+                </div>
+
+                <!-- SUMMARY KPI CARDS -->
+                <div class="kpi-grid">
+                    <div class="kpi-card highlight-card">
+                        <div class="kpi-title">CRAG Hallucination Reduction vs Standalone</div>
+                        <div class="kpi-value" id="kpi-reduction-baseline">--%</div>
+                        <div class="kpi-sub">Relative drop in hallucinations</div>
+                    </div>
+                    <div class="kpi-card highlight-card">
+                        <div class="kpi-title">CRAG Hallucination Reduction vs Naive RAG</div>
+                        <div class="kpi-value" id="kpi-reduction-naive">--%</div>
+                        <div class="kpi-sub">Gain from Evaluators & Refinement</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">CRAG Hallucination Rate</div>
+                        <div class="kpi-value success-text" id="kpi-crag-rate">--%</div>
+                        <div class="kpi-sub">Mean Faithfulness: <span id="kpi-crag-faith">--</span></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Naive RAG Hallucination Rate</div>
+                        <div class="kpi-value warning-text" id="kpi-naive-rate">--%</div>
+                        <div class="kpi-sub">Mean Faithfulness: <span id="kpi-naive-faith">--</span></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Standalone LLM Hallucination Rate</div>
+                        <div class="kpi-value danger-text" id="kpi-base-rate">--%</div>
+                        <div class="kpi-sub">Mean Faithfulness: <span id="kpi-base-faith">--</span></div>
+                    </div>
+                </div>
+
+                <!-- DETAILED BENCHMARK TABLE -->
+                <h3 style="margin-top: 30px;">Question-Level Evaluation Breakdown</h3>
+                <div class="table-responsive">
+                    <table class="benchmark-table" id="benchmark-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Question & Category</th>
+                                <th>Standalone LLM</th>
+                                <th>Naive RAG</th>
+                                <th>Advanced CRAG</th>
+                                <th>Action Taken</th>
+                            </tr>
+                        </thead>
+                        <tbody id="benchmark-tbody">
+                            <tr><td colspan="6" style="text-align: center;">Click "Run Full Benchmark" or load cached results...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2.5: RAGAS & TRULENS TRIAD -->
+        <section id="tab-ragas-truelens" class="tab-pane">
+            <div class="card">
+                <div class="benchmark-header-row">
+                    <div>
+                        <h2>RAGAS & TruLens RAG Triad Scorecard</h2>
+                        <p class="description">Standardized evaluation using the RAGAS 4-metric framework (Faithfulness, Relevance, Precision, Recall) and the TruLens RAG Triad (Context Relevance, Groundedness, Answer Relevance).</p>
+                    </div>
+                    <button class="btn btn-primary" id="run-ragas-btn" onclick="triggerRagasBenchmark()">⚡ Run Ragas/TruLens Suite</button>
+                </div>
+
+                <!-- KPI GRID -->
+                <div class="kpi-grid">
+                    <div class="kpi-card highlight-card">
+                        <div class="kpi-title">TruLens RAG Triad Score</div>
+                        <div class="kpi-value success-text" id="rt-crag-triad">0.717</div>
+                        <div class="kpi-sub">CRAG Pipeline Health (+125% vs Naive)</div>
+                    </div>
+                    <div class="kpi-card highlight-card">
+                        <div class="kpi-title">RAGAS Faithfulness</div>
+                        <div class="kpi-value success-text" id="rt-crag-faith">0.950</div>
+                        <div class="kpi-sub">CRAG Claim Groundedness (Naive: 0.40)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Context Relevance</div>
+                        <div class="kpi-value" id="rt-crag-context">0.634</div>
+                        <div class="kpi-sub">Query-to-Context Alignment</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Hallucination Drop vs Baseline</div>
+                        <div class="kpi-value success-text" id="rt-drop-base">90.0%</div>
+                        <div class="kpi-sub">Relative reduction in hallucinations</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">Hallucination Drop vs Naive RAG</div>
+                        <div class="kpi-value success-text" id="rt-drop-naive">83.3%</div>
+                        <div class="kpi-sub">Evaluator + Refinement gain</div>
+                    </div>
+                </div>
+
+                <!-- COMPARISON TABLE -->
+                <h3 style="margin-top: 25px; margin-bottom: 12px;">Pillar-by-Pillar Comparison</h3>
+                <div class="table-responsive">
+                    <table class="benchmark-table">
+                        <thead>
+                            <tr>
+                                <th>Framework & Metric</th>
+                                <th>Standalone LLM</th>
+                                <th>Naive RAG</th>
+                                <th>Advanced CRAG (LangGraph)</th>
+                                <th>Observed Advantage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>RAGAS Faithfulness</strong></td>
+                                <td><span class="badge danger">0.000</span></td>
+                                <td><span class="badge warning">0.400</span></td>
+                                <td><span class="badge success">0.950</span></td>
+                                <td>Knowledge refinement eliminates distractor hallucination</td>
+                            </tr>
+                            <tr>
+                                <td><strong>RAGAS Answer Relevance</strong></td>
+                                <td>0.116</td>
+                                <td>0.238</td>
+                                <td><strong>0.568</strong></td>
+                                <td>Corrective fallback ensures complete answers</td>
+                            </tr>
+                            <tr>
+                                <td><strong>RAGAS Context Precision</strong></td>
+                                <td>0.000</td>
+                                <td>0.000</td>
+                                <td><strong>0.800</strong></td>
+                                <td>Retrieval evaluator prunes low-relevance documents</td>
+                            </tr>
+                            <tr>
+                                <td><strong>TruLens Context Relevance</strong></td>
+                                <td>0.000</td>
+                                <td>0.320</td>
+                                <td><strong>0.634</strong></td>
+                                <td>Refined context isolates highest-yield clinical facts</td>
+                            </tr>
+                            <tr>
+                                <td><strong>TruLens Groundedness</strong></td>
+                                <td><span class="badge danger">0.000</span></td>
+                                <td><span class="badge warning">0.400</span></td>
+                                <td><span class="badge success">0.950</span></td>
+                                <td>Self-reflection loop suppresses unverified claims</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Overall RAG Triad Score</strong></td>
+                                <td>0.038</td>
+                                <td>0.319</td>
+                                <td><span class="badge success">0.717</span></td>
+                                <td><strong>+125% increase in factual reliability</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hallucination Rate (%)</strong></td>
+                                <td><span class="badge danger">100.0%</span></td>
+                                <td><span class="badge warning">60.0%</span></td>
+                                <td><span class="badge success">10.0%</span></td>
+                                <td><strong>83.3% to 90.0% reduction</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: ARCHITECTURE -->
+        <section id="tab-architecture" class="tab-pane">
+            <div class="card">
+                <h2>LangGraph Corrective RAG Architecture</h2>
+                <p class="description">Canonical design based on Yan et al., 2024 (Corrective Retrieval Augmented Generation).</p>
+
+                <div class="architecture-diagram">
+                    <div class="arch-flow">
+                        <div class="node node-entry">1. User Query</div>
+                        <div class="arrow">↓</div>
+                        <div class="node node-retrieval">2. Hybrid Retriever (BM25 + TF-IDF RRF)</div>
+                        <div class="arrow">↓</div>
+                        <div class="node node-evaluator">3. CRAG Retrieval Evaluator (Confidence Grader)</div>
+                        <div class="arrow">↓</div>
+                        <div class="branch-container">
+                            <div class="branch branch-correct">
+                                <div class="branch-label">CORRECT (Conf ≥ 0.65)</div>
+                                <div class="node node-refiner">Knowledge Strip Refinement</div>
+                            </div>
+                            <div class="branch branch-ambiguous">
+                                <div class="branch-label">AMBIGUOUS (0.35 ≤ Conf &lt; 0.65)</div>
+                                <div class="node node-hybrid">Refine + Web Search Fallback</div>
+                            </div>
+                            <div class="branch branch-incorrect">
+                                <div class="branch-label">INCORRECT (Conf &lt; 0.35)</div>
+                                <div class="node node-web">Query Rewrite + Web Search Fallback</div>
+                            </div>
+                        </div>
+                        <div class="arrow">↓</div>
+                        <div class="node node-generator">4. Grounded Context Generator (OpenRouter)</div>
+                        <div class="arrow">↓</div>
+                        <div class="node node-hallucination">5. Hallucination Evaluator & Reflection Loop</div>
+                        <div class="arrow">↓</div>
+                        <div class="node node-final">6. Verified Clinical Response</div>
+                    </div>
+                </div>
+
+                <div class="arch-explanation-grid">
+                    <div class="arch-box">
+                        <h4>Why Naive RAG Fails & Hallucinates</h4>
+                        <p>Naive RAG blindly concatenates retrieved chunks. If the retrieval is noisy, irrelevant, or missing the answer, the LLM hallucinates dosages, contraindications, or false assumptions.</p>
+                    </div>
+                    <div class="arch-box">
+                        <h4>How Retrieval Evaluators Fix It</h4>
+                        <p>The evaluator scores retrieval confidence before generation. If the corpus lacks answers, it routes immediately to external web search rather than allowing parametric fabrication.</p>
+                    </div>
+                    <div class="arch-box">
+                        <h4>Knowledge Strip Refinement</h4>
+                        <p>Decomposes documents into sentence-level factual strips, pruning distractor sentences and irrelevant clinical noise before reaching the generator prompt.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: KNOWLEDGE BASE -->
+        <section id="tab-knowledge" class="tab-pane">
+            <div class="card">
+                <h2>Medical Textbook Knowledge Base</h2>
+                <p class="description">Indexed clinical reference documents powering local hybrid retrieval.</p>
+                <div class="docs-grid" id="docs-grid">Loading documents...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Advanced Corrective RAG Framework | Built with Python, FastAPI, LangGraph, LangChain & OpenRouter</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

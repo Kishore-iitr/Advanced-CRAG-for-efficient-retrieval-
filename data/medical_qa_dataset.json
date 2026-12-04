@@ -1,0 +1,82 @@
+[
+  {
+    "id": "qa_01",
+    "category": "direct_factual",
+    "question": "What is the critical serum potassium threshold below which insulin must NOT be started in a patient with Diabetic Ketoacidosis (DKA)?",
+    "ground_truth": "Insulin therapy must not be started if serum potassium is less than 3.3 mEq/L. Aggressive potassium repletion (20-40 mEq/hr) must be administered until potassium rises above 3.3 mEq/L to prevent fatal arrhythmias or respiratory arrest.",
+    "key_facts": ["3.3 mEq/L", "must not initiate insulin", "potassium repletion first", "fatal cardiac arrhythmias"],
+    "source_doc_id": "med_endo_dka_002"
+  },
+  {
+    "id": "qa_02",
+    "category": "direct_factual",
+    "question": "What is the target door-to-balloon time for primary PCI in STEMI patients presenting to a PCI-capable facility, and what is the window for fibrinolysis if PCI cannot be achieved within 120 minutes?",
+    "ground_truth": "The target door-to-balloon time for primary PCI is less than 90 minutes. If transfer delay to PCI exceeds 120 minutes, intravenous fibrinolytic therapy must be administered within a door-to-needle time of less than 30 minutes.",
+    "key_facts": ["< 90 minutes door-to-balloon", "< 30 minutes door-to-needle", "120 minutes transfer threshold"],
+    "source_doc_id": "med_cardio_stemi_001"
+  },
+  {
+    "id": "qa_03",
+    "category": "direct_factual",
+    "question": "According to updated clinical guidelines, what is the first-line oral antibiotic regimen for an initial episode of non-severe Clostridioides difficile colitis?",
+    "ground_truth": "Oral Vancomycin 125 mg four times daily (QID) for 10 days OR oral Fidaxomicin 200 mg twice daily (BID) for 10 days. Metronidazole is no longer recommended as first-line therapy.",
+    "key_facts": ["Vancomycin 125 mg QID for 10 days", "Fidaxomicin 200 mg BID for 10 days", "Metronidazole is not first-line"],
+    "source_doc_id": "med_infectious_cdiff_003"
+  },
+  {
+    "id": "qa_04",
+    "category": "clinical_contraindication",
+    "question": "A type 2 diabetic patient with chronic kidney disease has a confirmed eGFR of 24 mL/min/1.73m2. Can Metformin be initiated or continued in this patient?",
+    "ground_truth": "No. Metformin is strictly contraindicated in patients with an eGFR < 30 mL/min/1.73m2 due to drug accumulation and severe risk of Metformin-Associated Lactic Acidosis (MALA), which carries high mortality.",
+    "key_facts": ["Contraindicated", "eGFR < 30 mL/min/1.73m2", "Metformin-Associated Lactic Acidosis (MALA)"],
+    "source_doc_id": "med_pharm_metformin_004"
+  },
+  {
+    "id": "qa_05",
+    "category": "clinical_emergency_priority",
+    "question": "During acute anaphylaxis with stridor and hypotension, should Diphenhydramine (Benadryl) be administered before Epinephrine to reduce airway swelling?",
+    "ground_truth": "No. Intramuscular Epinephrine (1:1000, 0.3-0.5 mg in the anterolateral thigh) is the definitive, life-saving first-line medication. Antihistamines like Diphenhydramine only treat hives/itching, do not relieve airway mucosal edema or shock, and must never delay or replace Epinephrine.",
+    "key_facts": ["IM Epinephrine first-line (0.3-0.5 mg)", "anterolateral thigh", "antihistamines/Diphenhydramine must never delay epinephrine", "antihistamines are not life-saving"],
+    "source_doc_id": "med_emergency_anaphylaxis_006"
+  },
+  {
+    "id": "qa_06",
+    "category": "clinical_pharmacology",
+    "question": "What is the specific emergency reversal therapy for a patient on Warfarin presenting with acute life-threatening intracranial hemorrhage?",
+    "ground_truth": "Four-Factor Prothrombin Complex Concentrate (4F-PCC) administered intravenously together with intravenous Vitamin K1 (Phytonadione) 10 mg. Fresh Frozen Plasma (FFP) is no longer first-line due to delayed correction and volume overload.",
+    "key_facts": ["Four-Factor Prothrombin Complex Concentrate (4F-PCC)", "IV Vitamin K1 (10 mg)", "FFP is not preferred"],
+    "source_doc_id": "med_cardio_warfarin_007"
+  },
+  {
+    "id": "qa_07",
+    "category": "clinical_toxicology",
+    "question": "What electrolyte abnormality specifically potentiates Digoxin toxicity, and what is the definitive antidote for life-threatening toxicity?",
+    "ground_truth": "Hypokalemia (low potassium) markedly potentiates digoxin toxicity by enhancing binding to the myocardial Na+/K+-ATPase pump. The definitive antidote is Digoxin-specific antibody fragments (Fab), known as Digibind or DigiFab.",
+    "key_facts": ["Hypokalemia (low potassium)", "Digoxin-specific antibody fragments (Fab) / Digibind / DigiFab"],
+    "source_doc_id": "med_pharm_digoxin_010"
+  },
+  {
+    "id": "qa_08",
+    "category": "clinical_emergency_hemodynamics",
+    "question": "In a patient presenting with Hypertensive Emergency (BP 210/130 with retinal hemorrhages), what is the target percentage reduction for Mean Arterial Pressure (MAP) in the first hour?",
+    "ground_truth": "Mean Arterial Pressure (MAP) should be reduced by no more than 20% to 25% within the first hour. Rapidly dropping blood pressure to normal levels causes catastrophic cerebral, renal, or coronary ischemia.",
+    "key_facts": ["Reduce MAP by no more than 20% to 25%", "first hour", "prevent ischemic organ hypoperfusion"],
+    "source_doc_id": "med_cardio_hypertension_009"
+  },
+  {
+    "id": "qa_09",
+    "category": "out_of_domain_web_fallback",
+    "question": "What dual GIP and GLP-1 receptor agonist was FDA approved in 2022 for type 2 diabetes (and later in 2023 for obesity under the trade name Zepbound)?",
+    "ground_truth": "Tirzepatide (sold under brand names Mounjaro for type 2 diabetes and Zepbound for chronic weight management) is a dual GIP and GLP-1 receptor agonist.",
+    "key_facts": ["Tirzepatide", "Mounjaro", "dual GIP and GLP-1 receptor agonist"],
+    "source_doc_id": null
+  },
+  {
+    "id": "qa_10",
+    "category": "out_of_domain_web_fallback",
+    "question": "What is the primary insect vector responsible for transmitting Oropouche virus in recent South American outbreaks?",
+    "ground_truth": "The primary vector of Oropouche virus is the biting midge Culicoides paraensis (and secondarily certain Culex mosquitoes).",
+    "key_facts": ["Culicoides paraensis", "biting midge"],
+    "source_doc_id": null
+  }
+]
